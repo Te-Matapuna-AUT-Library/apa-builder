@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Set content to the public address of this page (e.g. the GitHub Pages URL) so "Open in a full tab" works from inside Canvas -->
+<meta name="full-url" content="">
+<title>APA 7 Reference Builder</title>
+<meta name="claude:search" content="An APA 7th edition reference builder for students. Choose a source type, type in the author, year, title and source details, and see the formatted reference, its in-text citations and an explanation of each formatting choice. Students can write their own attempt first and compare it, then build an alphabetised reference list to copy into their work. A citation generator and referencing tool, set out as a calm form beside a large live result.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool: calm, exact, encouraging
+   IDEA a reference list entry under a reading lamp: the four elements of APA marked up like a tutor's annotated example
+   PICTURE the live reference set large in a serif, each element shaded in its own colour and named, with its in-text forms beneath
+   COLOUR white or deep charcoal ground, near-black ink, one blue accent for actions; Okabe-Ito colours for the four elements (blue, green, orange, purple)
+   TYPE Atkinson Hyperlegible for the interface (built for low-vision reading), Source Serif 4 for the reference itself
+   LAYOUT wide: full-width two panes like an app, form left, reference pinned at the top of the right pane, reference list as a second tab; narrow (Canvas iframe, phone): one column, form then result, with a slim result bar while typing */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1f2328,#e8eaed);--muted:light-dark(#57606a,#a6adb6);--line:light-dark(#d0d7de,#3a414a);--ctl:light-dark(#8c959f,#6e7781);--surf:light-dark(#f6f8fa,#1b1f24);--acc:light-dark(#005a9c,#7db7f0);--acc-ink:light-dark(#ffffff,#0b1a2a);--a:light-dark(#0072b2,#56b4e9);--y:light-dark(#007a5a,#4fc79e);--t:light-dark(#b34700,#f08a4b);--s:light-dark(#9c3d85,#d58ec4);--warn:light-dark(#fff4c2,#3a3110);--warn-ink:light-dark(#5c4800,#f3dc8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<style>
+.top{padding:clamp(16px,2.4vw,28px) max(4vw,16px) 0;max-width:1240px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(30px,3.6vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.top .who{color:var(--muted);margin:0 0 6px}
+.fulltab{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border:2px solid var(--acc);border-radius:8px;font-weight:700;text-decoration:none}
+.fulltab:hover{background:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+.how{margin:10px 0 0}
+.how summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:44px;display:inline-flex;align-items:center}
+.how p{margin:0 0 6px;max-width:72ch}
+.honest{color:var(--muted);font-size:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 0;border-bottom:2px solid var(--line)}
+.tabs [role=tab]{border:0;border-bottom:4px solid transparent;border-radius:8px 8px 0 0;background:none;color:var(--muted);font-weight:700;padding:10px 18px;margin-bottom:-2px;min-height:48px}
+.tabs [role=tab]:hover{filter:none;color:var(--ink);background:var(--surf)}
+.tabs [role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+.tabs [role=tab]:focus-visible{outline-offset:-3px}
+</style>
+<header class="top">
+  <div class="bar">
+    <div>
+      <p class="who"><span lang="mi">Te Mātāpuna</span> Library &amp; Learning Services, AUT</p>
+      <h1>APA 7 Reference Builder</h1>
+    </div>
+    <a class="fulltab" id="fulltab" href="#" target="_blank" rel="noopener" hidden>Open in a full tab <span class="nt">(new tab)</span></a>
+  </div>
+  <details class="how" id="how" open>
+    <summary>How this works</summary>
+    <p>Find the four elements in your source: the <strong>author</strong> (who wrote it), the <strong>year</strong> (when it was published), the <strong>title</strong> (what it is called) and the <strong>source</strong> (where it was published). Type them in, and the builder sets them out in APA 7th edition style and explains each choice.</p>
+    <p class="honest">It only formats the details you give it. It doesn&rsquo;t search for sources or use AI, so check every detail against the source itself.</p>
+  </details>
+  <div class="tabs" role="tablist" aria-label="Builder views">
+    <button type="button" role="tab" id="tab-build" aria-controls="panel-build" aria-selected="true">Build a reference</button>
+    <button type="button" role="tab" id="tab-list" aria-controls="panel-list" aria-selected="false" tabindex="-1">My reference list <span id="count">(0)</span></button>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 40px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}}
+@media(min-width:1200px){.top,.wrap,.list,.foot{max-width:1680px}.wrap{gap:36px}main .el-box{padding:14px 18px 4px;margin-bottom:14px}main .f{margin-bottom:10px}main fieldset{margin-bottom:16px}}
+
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font-weight:700;font-size:20px;padding:0;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.types label{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:999px;cursor:pointer;background:var(--bg)}
+.types input{position:absolute;opacity:0;width:1px;height:1px}
+.types input:checked+span{font-weight:700}
+.types label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+.types label:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+.el-box{border:1px solid color-mix(in srgb,var(--c) 30%,var(--bg));background:color-mix(in srgb,var(--c) 9%,var(--bg));border-radius:10px;padding:16px 18px 6px;margin:0 0 18px}
+.el-box legend{float:left;width:100%;margin-bottom:12px}
+.el-box legend+*{clear:both}
+.f{margin:0 0 14px}
+.f label{display:block;font-weight:700;margin-bottom:4px}
+.hint{display:block;color:var(--muted);font-size:16px;margin:-2px 0 6px}
+input[type=text],input[type=url],select,textarea{width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--bg);border:2px solid var(--ctl);border-radius:8px;padding:9px 11px;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(9em,1fr))}
+.radios{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
+.radios label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:400}
+input[type=radio],input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
+.person{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin-bottom:10px}
+@media(max-width:520px){.person{grid-template-columns:minmax(0,1fr) auto}.person .gv{grid-column:1/2;grid-row:2}}
+button{font:inherit;font-size:17px;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--acc);background:var(--bg);color:var(--acc);cursor:pointer;font-weight:700}
+button.pri{background:var(--acc);color:var(--acc-ink)}
+button.quiet{border-color:var(--line);color:var(--ink);font-weight:400}
+button:hover{filter:brightness(.95)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.suggest{background:var(--warn);color:var(--warn-ink);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:16px}
+.suggest[hidden]{display:none}
+.suggest button{margin-top:8px;border-color:currentColor;color:inherit;background:transparent}
+.exline{font-size:16px;color:var(--muted);margin:0 0 14px}
+.vh{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:0!important;padding:0!important}
+.found{font-size:16px;margin:-4px 0 12px}
+.found:empty{display:none}
+.found ol{margin:2px 0 4px;padding-left:1.4em}
+.found dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;margin:2px 0 4px}
+.found dt{color:var(--muted)}.found dd{margin:0;overflow-wrap:anywhere}
+.found .miss{font-weight:700}
+.parts{margin:0 0 12px}
+.parts>summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:44px;display:inline-flex;align-items:center}
+.parts[open]>summary{margin-bottom:6px}
+</style>
+<main id="main">
+<div class="wrap" id="panel-build" role="tabpanel" aria-labelledby="tab-build">
+<form id="form" class="form" novalidate>
+  <fieldset>
+    <legend>What kind of source is it?</legend>
+    <div class="types" id="types"></div>
+  </fieldset>
+  <p class="exline" id="exline"></p>
+
+  <fieldset class="el-box" style="--c:var(--a)" id="box-author">
+    <legend>Author: who wrote it?</legend>
+    <div class="radios" id="amode">
+      <label><input type="radio" name="amode" value="people" checked> People</label>
+      <label><input type="radio" name="amode" value="group"> An organisation</label>
+      <label><input type="radio" name="amode" value="none"> No author</label>
+    </div>
+    <div class="f" id="people"><label for="names">Author names</label><span class="hint">As the source shows them, e.g. Carol S. Dweck and David S. Yeager. Separate people with commas, &ldquo;and&rdquo; or new lines.</span><textarea id="names" rows="2" autocomplete="off" spellcheck="false"></textarea><div class="found" id="names-found"></div></div>
+    <div class="f" id="f-group"><label for="group">Organisation name</label><span class="hint">Write it in full, as the source shows it, e.g. WorkSafe New Zealand</span><input type="text" id="group" autocomplete="off"></div>
+    <div class="f" id="f-channel"><label for="channel">Channel or account name</label><span class="hint">As shown under the video, e.g. AUT University</span><input type="text" id="channel" autocomplete="off"></div>
+    <p class="hint" id="noauth-hint">An Act has no author. Its title takes the author&rsquo;s place.</p>
+  </fieldset>
+
+  <fieldset class="el-box" style="--c:var(--y)" id="box-year">
+    <legend>Year: when was it published?</legend>
+    <div class="row">
+      <div class="f"><label for="year" id="year-l">Year</label><span class="hint">Leave empty if there is no date</span><input type="text" id="year" inputmode="numeric" autocomplete="off"></div>
+      <div class="f" id="f-month"><label for="month">Month</label><span class="hint">Optional</span><select id="month"><option value="">None</option></select></div>
+      <div class="f" id="f-day"><label for="day">Day</label><span class="hint">Optional</span><input type="text" id="day" inputmode="numeric" autocomplete="off"></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="el-box" style="--c:var(--t)" id="box-title">
+    <legend>Title: what is it called?</legend>
+    <div class="f"><label for="title" id="title-l">Title</label><span class="hint" id="title-h"></span><input type="text" id="title" autocomplete="off"></div>
+    <div class="suggest" id="sugg" hidden><span id="sugg-t"></span><br><button type="button" id="sugg-b">Change to sentence case</button></div>
+    <div class="row">
+      <div class="f" id="f-edition"><label for="edition">Edition</label><span class="hint">Only if not the first, e.g. 2</span><input type="text" id="edition" autocomplete="off"></div>
+      <div class="f" id="f-number"><label for="number">Report number</label><span class="hint">Optional</span><input type="text" id="number" autocomplete="off"></div>
+      <div class="f" id="f-medium"><label for="medium">Medium</label><span class="hint">e.g. Oil on canvas, Photograph</span><input type="text" id="medium" autocomplete="off"></div>
+      <div class="f" id="f-country"><label for="country">Country, if not New Zealand</label><span class="hint">Abbreviation, e.g. UK</span><input type="text" id="country" autocomplete="off"></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="el-box" style="--c:var(--s)" id="box-source">
+    <legend>Source: where was it published?</legend>
+    <div class="f" id="f-editors"><label for="editors">Editors of the book</label><span class="hint">Given names then surname; separate editors with a semicolon, e.g. Michael A. Peters; Jane Smith</span><input type="text" id="editors" autocomplete="off"></div>
+    <div id="cslot"></div>
+    <div class="f" id="f-pubtext"><label for="pubtext" id="pub-l">Publication details</label><span class="hint" id="pub-h"></span><textarea id="pubtext" rows="3" autocomplete="off" spellcheck="false"></textarea></div>
+    <div class="found" id="pub-found"></div>
+    <details class="parts" id="pubparts">
+      <summary>Check or change each part</summary>
+      <p class="hint">Typing in the box above fills these again.</p>
+      <div id="cslot2">
+    <div class="f" id="f-container"><label for="container" id="container-l">Journal name</label><span class="hint" id="container-h"></span><input type="text" id="container" autocomplete="off"></div>
+      </div>
+    <div class="row">
+      <div class="f" id="f-volume"><label for="volume">Volume</label><input type="text" id="volume" inputmode="numeric" autocomplete="off"></div>
+      <div class="f" id="f-issue"><label for="issue">Issue</label><input type="text" id="issue" autocomplete="off"></div>
+      <div class="f" id="f-pages"><label for="pages">Pages</label><span class="hint">e.g. 481-496</span><input type="text" id="pages" autocomplete="off"></div>
+      <div class="f" id="f-article"><label for="article">Article number</label><span class="hint">If no pages</span><input type="text" id="article" autocomplete="off"></div>
+    </div>
+    <div class="f" id="f-location"><label for="location">City and country</label><input type="text" id="location" autocomplete="off"></div>
+    <div class="f" id="f-publisher"><label for="publisher">Publisher</label><span class="hint">Leave out if it is the same as the author</span><input type="text" id="publisher" autocomplete="off"></div>
+    <div class="f" id="f-doi"><label for="doi" id="doi-l">DOI or URL</label><span class="hint">Paste the DOI in any form; it will be written as https://doi.org/&hellip;</span><input type="text" id="doi" autocomplete="off" spellcheck="false"></div>
+    </details>
+  </fieldset>
+
+  <fieldset class="el-box" style="--c:var(--line)">
+    <legend>Quoting? Add a page number</legend>
+    <div class="f"><label for="pin" id="pin-l">Page number for the in-text citation</label><span class="hint" id="pin-h"></span><input type="text" id="pin" autocomplete="off"></div>
+  </fieldset>
+  <div class="btns"><button type="button" class="quiet" id="clear">Clear the form</button><button type="button" class="quiet" id="example">Fill the form with the example</button></div>
+</form>
+<style>
+.res{display:block}
+.card{--pad:clamp(16px,2.4vw,26px);border:1px solid var(--line);border-radius:12px;padding:0 var(--pad) var(--pad);background:var(--bg)}
+.pin{background:var(--bg);border-radius:12px 12px 0 0;padding:var(--pad) var(--pad) 4px;margin:0 calc(-1 * var(--pad)) 8px}
+@media(min-width:960px) and (min-height:720px){.card{height:100%}.pin{position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}}
+.card h2{font-size:22px;margin:0 0 12px}
+.ref{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(20px,2vw,23px);line-height:2;padding-left:1.6em;text-indent:-1.6em;margin:0 0 14px;overflow-wrap:anywhere}
+.anat{margin:0 0 16px;display:grid;gap:8px}
+.anat[hidden]{display:none}
+.part{display:grid;grid-template-columns:minmax(7.5em,auto) minmax(0,1fr);gap:4px 14px;align-items:baseline;background:color-mix(in srgb,var(--c) 9%,var(--bg));border-radius:8px;padding:8px 12px}
+.part .lab{font-weight:700;font-size:16px}
+.part .txt{font-family:"Source Serif 4",Georgia,serif;font-size:19px;overflow-wrap:anywhere}
+@media(max-width:520px){.part{grid-template-columns:minmax(0,1fr)}}
+.empty{color:var(--muted);font-style:italic}
+.exlabel{display:inline-block;margin:0 0 8px;padding:2px 10px;border:2px solid var(--ctl);border-radius:999px;font-size:15px;font-weight:700;color:var(--muted)}
+.exlabel[hidden],.exnote[hidden],#actions[hidden]{display:none}
+.exnote{color:var(--muted);font-size:16px;margin:4px 0 0}
+.nt{font-size:.85em;white-space:nowrap}
+.facts{margin:0 0 14px}
+.facts h3{font-size:18px;margin:0 0 4px}
+.facts p{margin:0 0 8px;color:var(--muted);font-size:16px}
+.facts dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;padding:12px 14px;border:2px solid var(--line);border-radius:8px}
+.facts dt{font-weight:700}
+.facts dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:480px){.facts dl{grid-template-columns:1fr}.facts dd{margin-bottom:6px}}
+.intext{background:var(--surf);border-radius:10px;padding:12px 16px;margin:0 0 14px}
+.intext h3{font-size:17px;margin:0 0 6px}
+.intext p{margin:0 0 4px;font-family:"Source Serif 4",Georgia,serif;font-size:19px}
+.intext p span{font-family:"Atkinson Hyperlegible",sans-serif;font-size:16px;color:var(--muted);display:inline-block;min-width:8.5em}
+.warn{background:var(--warn);color:var(--warn-ink);border-radius:10px;padding:12px 16px;margin:0 0 14px}
+.warn h3{font-size:17px;margin:0 0 6px}
+.warn ul,.why ul{margin:0;padding-left:1.2em}
+.why{margin:6px 0 0}
+.why summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.why li{margin-bottom:6px}
+.why b{font-weight:700}
+.toggles{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 12px;font-size:16px}
+.toggles label{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.attempt textarea{font-family:"Source Serif 4",Georgia,serif}
+.diff{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:2;margin:10px 0}
+.diff ins{text-decoration:none;background:color-mix(in srgb,var(--y) 22%,var(--bg));border-radius:4px;padding:0 3px}
+.diff del{text-decoration:line-through 2px;color:var(--t)}
+.status{min-height:1.6em;font-size:16px;color:var(--muted);margin:4px 0 0}
+.mini{display:none}
+@media(max-width:959px){.mini{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;gap:10px;align-items:center;justify-content:space-between;background:var(--surf);border-top:1px solid var(--line);padding:8px max(4vw,16px);font-size:15px}.mini[hidden]{display:none}.mini span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:"Source Serif 4",Georgia,serif}.mini a{flex:none;font-weight:700}}
+</style>
+<section class="res" id="result" aria-labelledby="res-h">
+  <div class="card">
+    <div class="pin" id="pinned">
+      <h2 id="res-h">Your reference</h2>
+      <div id="shown">
+        <p class="exlabel" id="exlabel" hidden></p>
+        <p class="ref" id="ref"></p>
+        <div class="btns" id="actions">
+          <button type="button" class="pri" id="copy">Copy reference</button>
+          <button type="button" id="add">Add to my reference list</button>
+        </div>
+        <p class="exnote" id="exnote" hidden>Copying and adding to your list turn on when you enter your own source.</p>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="toggles">
+      <label><input type="checkbox" id="t-marks" checked> Show the four elements labelled</label>
+      <label><input type="checkbox" id="t-try"> Practise writing it yourself</label>
+    </div>
+    <div id="attempt" class="attempt" hidden>
+      <div id="facts" class="facts"></div>
+      <div class="f"><label for="mine">Put these details into an APA 7 reference</label><span class="hint">Italics don&rsquo;t show in this box, so the comparison checks words, order and punctuation.</span><textarea id="mine" spellcheck="false"></textarea></div>
+      <div class="btns"><button type="button" class="pri" id="compare">Compare with the builder</button></div>
+      <div id="diffout"></div>
+    </div>
+    <div id="shown2">
+      <div class="anat" id="anat" role="list" aria-label="The four elements of this reference"></div>
+      <div class="intext">
+        <h3>In-text citations</h3>
+        <p><span>In brackets:</span> <span id="par" style="font-family:inherit;font-size:inherit;color:inherit;min-width:0"></span></p>
+        <p><span>In your sentence:</span> <span id="narr" style="font-family:inherit;font-size:inherit;color:inherit;min-width:0"></span></p>
+      </div>
+    </div>
+    <div class="warn" id="warn" hidden><h3>Check these</h3><ul id="warn-l"></ul></div>
+    <details class="why" id="why" open>
+      <summary>Why it looks like this</summary>
+      <ul id="why-l"></ul>
+    </details>
+  </div>
+</section>
+</div>
+
+<style>
+.list{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 32px}
+.list>*{max-width:72rem}
+.list h2{font-size:clamp(26px,3vw,32px);margin:0 0 6px}
+.list .lead{margin:0 0 14px;color:var(--muted);max-width:68ch}
+.refs{border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,28px);margin:0 0 12px}
+.refs h3{text-align:center;font-family:"Source Serif 4",Georgia,serif;font-size:20px;margin:0 0 10px}
+.refs ol{list-style:none;margin:0;padding:0}
+.refs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;padding:6px 0;border-bottom:1px solid var(--line)}
+.refs li:last-child{border-bottom:0}
+.refs li p{margin:0;font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:2;padding-left:1.6em;text-indent:-1.6em;overflow-wrap:anywhere}
+.refs li button{min-height:44px;font-size:15px;padding:6px 12px}
+foot{display:block}
+.foot{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 90px;border-top:1px solid var(--line);font-size:16px;color:var(--muted)}
+.foot p{margin:0 0 8px;max-width:80ch}
+</style>
+<section class="list" id="panel-list" role="tabpanel" aria-labelledby="tab-list" hidden>
+  <h2 id="list-h">Your reference list</h2>
+  <p class="lead">Add each source as you go. The list sorts itself into alphabetical order and keeps the hanging indent. It is saved in this browser only, so copy it into your document before you finish.</p>
+  <div class="refs">
+    <h3>References</h3>
+    <ol id="refs"></ol>
+    <p class="empty" id="refs-empty">No references yet. When you enter your own source in the form, an &ldquo;Add to my reference list&rdquo; button appears under your reference on the <a href="#result" id="gobuild">Build a reference</a> tab.</p>
+  </div>
+  <div class="btns"><button type="button" class="pri" id="copyall">Copy the whole list</button><button type="button" class="quiet" id="clearall">Clear the list</button></div>
+  <p class="status" id="status2" role="status" aria-live="polite"></p>
+</section>
+</main>
+
+<footer class="foot">
+  <p>Rules follow the <a href="https://aut.ac.nz.libguides.com/APA7th" target="_blank" rel="noopener">AUT Library APA 7th referencing guide <span class="nt">(opens in a new tab)</span></a>, including its guidance on <a href="https://aut.ac.nz.libguides.com/APA7th/law" target="_blank" rel="noopener">New Zealand legal sources <span class="nt">(opens in a new tab)</span></a>. For a source type that isn&rsquo;t here, use the guide.</p>
+  <p>Stuck? <a href="https://library.aut.ac.nz/about/book-an-appointment" target="_blank" rel="noopener">Book a one-to-one appointment <span class="nt">(opens in a new tab)</span></a> with a learning advisor or a librarian.</p>
+</footer>
+
+<div class="mini" id="mini" hidden><span id="mini-t"></span><a href="#result">See result</a></div>
+<script>
+/* APA 7 formatting engine (AUT Library interpretation). Pure functions: data in, reference out. */
+const APA = (() => {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const clean = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  // Words kept capitalised by the sentence-case helper
+  const KEEP = ['Māori','Maori','Pākehā','Aotearoa','New','Zealand','Zealander','Zealanders','Pasifika','Pacific','Tangata','Whenua','Te','Tiriti','Waitangi','English','Australia','Australian','Auckland','Wellington','Christchurch','Dunedin','Mexico','Mexican','Latin','America','American','Europe','European','Asia','Asian','China','Chinese','Indigenous','Facebook','YouTube','Instagram','TikTok','Google','Microsoft','Twitter','LinkedIn','Wikipedia','Flickr','MySpace','Blockchain','Covid','Internet','I'];
+  const keepSet = new Set(KEEP.map(w => w.toLowerCase()));
+  function isAcronym(w) { const core = w.replace(/[^A-Za-zĀ-ž0-9-]/g, ''); return core.length > 1 && /[A-Z].*[A-Z]/.test(core) && core === core.toUpperCase(); }
+  function hasInnerCap(w) { return /^[a-zā-ž]+[A-Z]/.test(w) || /^[A-Z][a-zā-ž]+[A-Z]/.test(w); }
+  function capFirst(w) { const i = w.search(/[A-Za-zĀ-ž]/); return i < 0 ? w : w.slice(0, i) + w[i].toUpperCase() + w.slice(i + 1); }
+  function looksTitleCase(t) {
+    const words = clean(t).split(' ').slice(1).filter(w => /^[A-Za-zĀ-ž]/.test(w) && w.length > 3 && !isAcronym(w));
+    if (words.length < 2) return false;
+    const caps = words.filter(w => /^[A-ZĀ-Ž]/.test(w) && !keepSet.has(w.toLowerCase().replace(/[^a-zā-ž]/g, ''))).length;
+    return caps / words.length >= 0.5;
+  }
+  function allCaps(t) { const l = t.replace(/[^A-Za-zĀ-ž]/g, ''); if (l.length <= 6) return false; const up = l.replace(/[^A-ZĀ-Ž]/g, '').length; return up / l.length > 0.8; }
+  const FIX = { 'covid-19': 'COVID-19', 'covid': 'COVID', 'nz': 'NZ', 'hr': 'HR', 'ai': 'AI', 'uk': 'UK', 'usa': 'USA', 'un': 'UN' };
+  function sentenceCase(t) {
+    t = clean(t);
+    const shouting = allCaps(t);
+    let start = true;
+    return t.split(' ').map(w0 => {
+      const mixed = /[a-zā-ž]/.test(w0) && /[A-ZĀ-Ž]/.test(w0.slice(1));
+      const w = shouting && !mixed ? w0.toLowerCase() : w0;
+      const bare = w.toLowerCase().replace(/[^a-zā-ž0-9]/g, '');
+      const fixKey = w.toLowerCase().replace(/[^a-zā-ž0-9-]/g, '');
+      let out;
+      if (shouting && FIX[fixKey]) out = w.replace(new RegExp(fixKey.replace(/-/g, '\\-'), 'i'), FIX[fixKey]);
+      else if (mixed || (!shouting && (isAcronym(w) || hasInnerCap(w)))) out = w;
+      else if (start) out = capFirst(w.toLowerCase());
+      else if (keepSet.has(bare)) out = capFirst(w.toLowerCase());
+      else out = w.toLowerCase();
+      start = /[:?!.]$/.test(w) || /[—–]$/.test(w);
+      return out;
+    }).join(' ').replace(/\bmaori\b/gi, m => m[0] === m[0].toUpperCase() ? m : m);
+  }
+  const SMALL = new Set(['a','an','and','as','at','but','by','for','if','in','nor','of','off','on','or','per','so','the','to','up','via','yet']);
+  function titleCase(t) {
+    let start = true;
+    return clean(t).split(' ').map(w => {
+      const bare = w.toLowerCase().replace(/[^a-z]/g, '');
+      const out = (isAcronym(w) || hasInnerCap(w)) ? w : (start || !SMALL.has(bare) || bare.length > 3) ? capFirst(w) : w.toLowerCase();
+      start = /[:?!.]$/.test(w); return out;
+    }).join(' ');
+  }
+  function fixCaps(name) { // SMITH -> Smith, keeps McDonald, O'Neill as typed
+    name = clean(name);
+    if (name.length > 1 && name === name.toUpperCase() && /[A-Z]/.test(name)) return name.toLowerCase().replace(/(^|[\s'’-])([a-zā-ž])/g, (m, a, b) => a + b.toUpperCase());
+    return name;
+  }
+  function initials(given) {
+    given = clean(given).replace(/\./g, '. ').replace(/\s+/g, ' ').trim();
+    if (!given) return '';
+    return given.split(' ').filter(Boolean).map(part =>
+      part.split('-').map(p => { const c = p.match(/[A-Za-zĀ-ž]/); return c ? c[0].toUpperCase() + '.' : ''; }).filter(Boolean).join('-')
+    ).join(' ');
+  }
+  function personRef(p) { const f = fixCaps(p.family), i = initials(p.given); return i ? `${f}, ${i}` : f; }
+  function personGivenFirst(p) { const f = fixCaps(p.family), i = initials(p.given); return i ? `${i} ${f}` : f; }
+  function joinRefAuthors(list) {
+    if (list.length === 1) return list[0];
+    if (list.length === 2) return `${list[0]}, & ${list[1]}`;
+    if (list.length <= 20) return list.slice(0, -1).join(', ') + ', & ' + list[list.length - 1];
+    return list.slice(0, 19).join(', ') + ', . . . ' + list[list.length - 1];
+  }
+  function editorsText(eds) {
+    const names = eds.map(personGivenFirst);
+    let s = names.length === 1 ? names[0] : names.length === 2 ? `${names[0]} & ${names[1]}` : names.slice(0, -1).join(', ') + ', & ' + names[names.length - 1];
+    return `${s} (${names.length > 1 ? 'Eds.' : 'Ed.'})`;
+  }
+  function parseNames(text) { // "Michael A. Peters; Jane Smith" -> [{given, family}]
+    return clean(text).split(/\s*(?:;|\band\b|&)\s*/i).filter(Boolean).map(n => {
+      if (n.includes(',')) { const [family, given] = n.split(',').map(clean); return { family, given }; }
+      const parts = n.split(' '); const family = parts.pop(); return { family, given: parts.join(' ') };
+    });
+  }
+  function normDoi(v) {
+    v = clean(v).replace(/^(retrieved from|available at)\s*/i, '');
+    if (!v) return '';
+    const m = v.match(/(?:doi:\s*|https?:\/\/(?:dx\.)?doi\.org\/)?(10\.\d{4,9}\/\S+)/i);
+    if (m && (/^doi:/i.test(v) || /doi\.org/i.test(v) || /^10\./.test(v))) return 'https://doi.org/' + m[1].replace(/[.,;]$/, '');
+    return v.replace(/[.,;]$/, '');
+  }
+  function pageRange(v) { return clean(v).replace(/^pp?\.\s*/i, '').replace(/\s*[-‐‑‒—–]+\s*/g, '–'); }
+  function ordinal(n) { const s = ['th','st','nd','rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  function edition(v) {
+    v = clean(v).replace(/\s*(ed\.?|edition)$/i, '');
+    if (!v) return '';
+    const n = parseInt(v, 10);
+    if (!isNaN(n) && String(n) === v.replace(/(st|nd|rd|th)$/i, '')) return n === 1 ? '' : `${ordinal(n)} ed.`;
+    return /ed\.$/.test(v) ? v : `${v} ed.`;
+  }
+  const endPunct = t => /[?!]$/.test(t) ? t : t + '.';
+  const W = (el, html) => `<span class="el el-${el}">${html}</span>`;
+
+  function format(d) {
+    const notes = []; const warn = []; const note = (el, t) => notes.push({ el, t });
+    const type = d.type;
+    const title0 = clean(d.title);
+    let title = title0;
+    if (title && allCaps(title)) { title = sentenceCase(title); note('title', 'The title was in capitals, so it has been changed to sentence case. Check that names and acronyms still have their capitals.'); }
+    if (title && type !== 'legislation' && /:\s+[a-zā-ū]/.test(title)) { title = title.replace(/(:\s+)([a-zā-ū])/g, (m, c, l) => c + l.toUpperCase()); note('title', 'The first word of a subtitle (after the colon) takes a capital letter.'); }
+    // ---- authors
+    let authorRef = '', authorIn = '', authorNarr = '', noAuthor = false;
+    const people = (d.authors || []).filter(a => clean(a.family) || clean(a.given));
+    if (type === 'legislation') noAuthor = true;
+    else if (d.authorMode === 'group' && clean(d.group)) {
+      authorRef = clean(d.group); authorIn = authorNarr = authorRef;
+      note('author', 'An organisation is the author, so its full name is used, with no initials.');
+    } else if (d.authorMode !== 'none' && people.length) {
+      const names = people.map(personRef);
+      authorRef = joinRefAuthors(names);
+      const fam = people.map(p => fixCaps(p.family));
+      if (fam.length === 1) { authorIn = fam[0]; authorNarr = fam[0]; }
+      else if (fam.length === 2) { authorIn = `${fam[0]} & ${fam[1]}`; authorNarr = `${fam[0]} and ${fam[1]}`; }
+      else { authorIn = authorNarr = `${fam[0]} et al.`; }
+      note('author', people.length === 1 ? 'Surname first, then initials. Initials come from the given names.' :
+        people.length === 2 ? 'Two authors are joined with a comma and an ampersand (&) in the reference list.' :
+        people.length <= 20 ? `All ${people.length} authors are listed, with an ampersand (&) before the last. In-text, use the first author and "et al." because there are three or more.` :
+        'With 21 or more authors, list the first 19, then an ellipsis, then the last author.');
+      if (people.some(p => !clean(p.given))) warn.push('One author has no given name, so there are no initials. Check the source for the full name.');
+    } else noAuthor = true;
+    // ---- date
+    const year = clean(d.year);
+    let dateRef = year || 'n.d.', dateIn = year || 'n.d.';
+    if (!year) note('year', 'No year was given, so "n.d." (no date) is used. Check the source carefully first.');
+    if (year && ['webpage','news','video','report'].includes(type) && d.month) {
+      dateRef = `${year}, ${d.month}${clean(d.day) ? ' ' + clean(d.day) : ''}`;
+      note('year', 'The month (and day) go after the year in the reference list. In-text citations use the year only.');
+    } else if (year) note('year', 'The year goes in brackets, followed by a full stop.');
+    // ---- title
+    if (title && type !== 'legislation' && looksTitleCase(title)) warn.push('This title looks like it is in title case. APA uses sentence case for titles: use "Change to sentence case" below, then check that names keep their capitals.');
+    const italicTitle = ['book','webpage','report','video','artwork'].includes(type);
+    let titleHtml = '';
+    let src = '';
+    const url = normDoi(d.doi || d.url || '');
+    if (d.doi && /^doi:|doi\.org|^10\./i.test(clean(d.doi))) note('source', 'A DOI is written as a full web address: https://doi.org/ followed by the DOI.');
+    const urlPart = url ? ' ' + esc(url) : '';
+    const trimSrc = () => { src = src.trim(); };
+    switch (type) {
+      case 'journal': {
+        titleHtml = esc(endPunct(title));
+        const vol = clean(d.volume), iss = clean(d.issue), pg = pageRange(d.pages), art = clean(d.article);
+        let s = `<em>${esc(clean(d.container))}${vol ? ', ' + esc(vol) : ''}</em>`;
+        if (iss) s += `(${esc(iss)})`;
+        if (pg) s += `, ${esc(pg)}`; else if (art) s += `, Article ${esc(art.replace(/^article\s*/i, ''))}`;
+        src = s + '.' + urlPart;
+        note('title', 'Article titles are in sentence case and not italic.');
+        note('source', 'The journal name and volume are italic. The issue number goes in brackets, not italic. Page ranges use an en dash (–), with no "pp.".');
+        if (pg && /[-‐‑‒—]/.test(clean(d.pages))) note('source', 'The hyphen in the page range has been changed to an en dash.');
+        break; }
+      case 'book': {
+        const ed = edition(d.edition);
+        titleHtml = `<em>${esc(title)}</em>${ed ? ` (${esc(ed)})` : ''}.`;
+        const pub = clean(d.publisher);
+        src = (pub && pub.toLowerCase() !== authorRef.toLowerCase() ? esc(pub) + '.' : '') + urlPart;
+        note('title', 'Book titles are italic and in sentence case.' + (ed ? ' The edition goes in brackets after the title.' : ''));
+        if (clean(d.edition) && !ed) note('title', 'First editions are not shown.');
+        break; }
+      case 'chapter': {
+        titleHtml = esc(endPunct(title));
+        const eds = parseNames(d.editors || '');
+        const ed = edition(d.edition), pg = pageRange(d.pages);
+        const inner = [ed, pg ? (pg.includes('–') ? `pp. ${pg}` : `p. ${pg}`) : ''].filter(Boolean).join(', ');
+        src = `In ${eds.length ? esc(editorsText(eds)) + ', ' : ''}<em>${esc(clean(d.container))}</em>${inner ? ` (${esc(inner)})` : ''}. ${esc(clean(d.publisher))}.${urlPart}`.replace(' .', '');
+        note('source', 'Editors’ initials go before their surnames, followed by (Ed.) or (Eds.). The book title is italic.' + (pg ? ' Chapter pages go in brackets with "pp.".' : ' Add the page range if the chapter has page numbers.'));
+        break; }
+      case 'webpage': {
+        titleHtml = `<em>${esc(title)}</em>.`;
+        const site = clean(d.container);
+        src = (site && site.toLowerCase() !== authorRef.toLowerCase() ? esc(site) + '.' : '') + urlPart;
+        if (site && site.toLowerCase() === authorRef.toLowerCase()) note('source', 'The site name is left out because it is the same as the author.');
+        note('title', 'Web page titles are italic and in sentence case.');
+        if (!url) warn.push('A web page needs its URL.');
+        break; }
+      case 'report': {
+        const no = clean(d.number);
+        titleHtml = `<em>${esc(title)}</em>${no ? ` (${esc(/report/i.test(no) ? no : 'Report No. ' + no)})` : ''}.`;
+        const pub = clean(d.publisher);
+        src = (pub && pub.toLowerCase() !== authorRef.toLowerCase() ? esc(pub) + '.' : '') + urlPart;
+        if (pub && pub.toLowerCase() === authorRef.toLowerCase()) note('source', 'The publisher is left out because it is the same as the author.');
+        note('title', 'Report titles are italic and in sentence case. A report number goes in brackets after the title.');
+        break; }
+      case 'news': {
+        titleHtml = esc(endPunct(title));
+        src = `<em>${esc(clean(d.container))}</em>.${urlPart}`;
+        note('title', 'News article titles are in sentence case and not italic.');
+        note('source', 'The newspaper or magazine name is italic and keeps its own capitals.');
+        break; }
+      case 'video': {
+        titleHtml = `<em>${esc(title)}</em> [Video].`.replace('?</em> [Video].', '?</em> [Video].');
+        src = `${esc(clean(d.container) || 'YouTube')}.${urlPart}`;
+        const ch = clean(d.channel);
+        if (ch && authorRef && ch.toLowerCase() !== authorRef.toLowerCase()) authorRef = `${authorRef} [${ch}]`;
+        else if (ch && noAuthor) { authorRef = ch; authorIn = authorNarr = ch; noAuthor = false; }
+        note('title', 'Video titles are italic, followed by [Video].');
+        note('source', 'The platform (such as YouTube) is the source. If the person’s name and channel name differ, the channel name goes in square brackets after the author.');
+        break; }
+      case 'artwork': {
+        const med = clean(d.medium);
+        titleHtml = `<em>${esc(title)}</em>${med ? ` [${esc(med)}]` : ''}.`;
+        src = [clean(d.container), clean(d.location)].filter(Boolean).map(esc).join(', ') + '.' + urlPart;
+        note('title', 'The title of the artwork is italic, followed by its medium in square brackets, such as [Oil on canvas] or [Photograph].');
+        if (!med) warn.push('Add the medium, such as Oil on canvas or Photograph.');
+        break; }
+      case 'legislation': {
+        const country = clean(d.country);
+        const act = `${title}${year && !title.includes(year) ? ' ' + year : ''}`;
+        titleHtml = esc(act) + (country && !/^(nz|new zealand)$/i.test(country) ? ` (${esc(country)})` : '') + '.';
+        src = url ? esc(url) : '';
+        authorIn = authorNarr = act; dateIn = '';
+        note('title', 'An Act is referenced by its title, which includes its year. It is not italic. New Zealand Acts need no country abbreviation; add one, such as (UK), for other countries.');
+        note('source', 'In-text, cite the title and year with no comma: (' + act + '). Add a section with "s", such as (' + act + ', s 9).');
+        break; }
+    }
+    src = src.trim();
+    // ---- assemble
+    let refHtml, sortKey;
+    if (type === 'legislation') {
+      refHtml = W('title', titleHtml) + (src ? ' ' + W('source', src) : '');
+      sortKey = title;
+    } else if (noAuthor) {
+      refHtml = W('title', titleHtml) + ' ' + W('year', `(${esc(dateRef)}).`) + (src ? ' ' + W('source', src) : '');
+      const short = titleCase(title).split(' ').slice(0, 4).join(' ');
+      const shortHtml = italicTitle ? `<em>${esc(short)}</em>` : `&ldquo;${esc(short)}&rdquo;`;
+      authorIn = authorNarr = shortHtml; 
+      note('author', 'There is no author, so the title moves to the author position. In-text, use the first few words of the title in title case.');
+      sortKey = title.replace(/^(a|an|the)\s+/i, '');
+    } else {
+      const aRef = esc(authorRef);
+      refHtml = W('author', /\.$/.test(authorRef) ? aRef : aRef + '.') + ' ' + W('year', `(${esc(dateRef)}).`) + ' ' + W('title', titleHtml) + (src ? ' ' + W('source', src) : '');
+      sortKey = authorRef;
+    }
+    refHtml = refHtml.replace(/\.\./g, '.').replace(/\?\./g, '?').replace(/\s{2,}/g, ' ').replace(/<span class="el el-source"> /, '<span class="el el-source">');
+    const pg = clean(d.pin);
+    let pin = '', pinNote = '';
+    if (pg) {
+      const isRange = v => /\d\s*[-–—]\s*\d/.test(v);
+      if (type === 'legislation') {
+        const v = pg.replace(/^(?:sections?|ss?\.?)\s*/i, '');
+        pin = isRange(v) ? `ss ${pageRange(v)}` : `s ${v}`;
+      } else if (/^\d{1,2}(?::\d{2}){1,2}$/.test(pg)) {
+        pin = pg; pinNote = 'A time stamp shows where the quote starts in a video or audio recording.';
+      } else if (/^(?:paragraphs?|paras?\.?|¶)\s*/i.test(pg)) {
+        const v = pg.replace(/^(?:paragraphs?|paras?\.?|¶)\s*/i, '');
+        pin = isRange(v) ? `paras. ${pageRange(v)}` : `para. ${v}`; pinNote = 'With no page numbers, a paragraph number (para.) shows where the quote is.';
+      } else {
+        const v = pg.replace(/^(?:pages?|pp?\.?)\s*/i, '');
+        pin = isRange(v) ? `pp. ${pageRange(v)}` : `p. ${v}`; pinNote = isRange(v) ? 'A quote across pages uses pp. and an en dash.' : 'A quote from one page uses p. and the page number.';
+      }
+      if (pinNote) note('source', 'In-text: ' + pinNote);
+    }
+    const aIn = noAuthor && type !== 'legislation' ? authorIn : esc(authorIn);
+    const aNarr = noAuthor && type !== 'legislation' ? authorNarr : esc(authorNarr);
+    let par, narr;
+    if (type === 'legislation') {
+      par = `(${aIn}${pin ? ', ' + esc(pin) : ''})`;
+      if (pin) { const v = esc(pin.replace(/^ss? /, '')); narr = /^ss /.test(pin) ? `sections ${v.replace(/–/, ' to ')} (${aNarr})` : `section ${v} (${aNarr})`; note('source', 'In-text: one section is s and several are ss, with no full stop. Section numbers go in the citation, not the reference list.'); }
+      else narr = aNarr;
+    } else {
+      par = `(${aIn}, ${esc(dateIn)}${pin ? ', ' + esc(pin) : ''})`;
+      narr = `${aNarr} (${esc(dateIn)}${pin ? ', ' + esc(pin) : ''})`;
+    }
+    const text = refHtml.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&ldquo;|&rdquo;/g, '"');
+    const missing = [];
+    if (!title) missing.push('title');
+    if (type === 'journal' && !clean(d.container)) missing.push('journal name');
+    if (['book','chapter'].includes(type) && !clean(d.publisher)) missing.push('publisher');
+    return { html: refHtml, text, par, narr, notes, warn, missing, sortKey: sortKey.toLowerCase() };
+  }
+  return { format, sentenceCase, titleCase, looksTitleCase, initials, normDoi, pageRange, edition, MONTHS, esc };
+})();
+// ---- free-text parsers for the author box and the publication details box
+const PARSE = (() => {
+  const PARTICLES = new Set(['van', 'von', 'de', 'der', 'den', 'da', 'di', 'du', 'la', 'le', 'te', 'ten', 'ter', 'dos', 'das', 'del', 'della', 'bin', 'binti', 'al', 'el', 'mac']);
+  const isInitials = s => /^(?:[A-ZĀĒĪŌŪ]\.?\s*-?\s*){1,4}$/.test(s.trim());
+  const words = s => s.trim().split(/\s+/).filter(Boolean);
+  function fullName(s) {
+    const w = words(s.replace(/\.$/, '') + (/\b[A-Z]\.$/.test(s.trim()) ? '.' : ''));
+    if (!w.length) return null;
+    if (w.length === 1) return { family: w[0], given: '' };
+    if (w.length >= 2 && /^[A-Z]{1,3}$/.test(w[w.length - 1])) return { family: w.slice(0, -1).join(' '), given: w[w.length - 1].split('').map(c => c + '.').join(' ') };
+    let i = w.length - 1;
+    while (i > 1 && PARTICLES.has(w[i - 1].toLowerCase())) i--;
+    return { family: w.slice(i).join(' '), given: w.slice(0, i).join(' ') };
+  }
+  function names(raw) {
+    const s = String(raw || '').replace(/\bet al\.?/gi, '').replace(/\s*&\s*/g, ';').replace(/\s+and\s+/gi, ';').replace(/\n+/g, ';');
+    const out = [];
+    s.split(';').map(x => x.trim().replace(/^,|,$/g, '').trim()).filter(Boolean).forEach(chunk => {
+      const pieces = chunk.split(',').map(x => x.trim()).filter(Boolean);
+      if (pieces.length >= 2 && pieces.length % 2 === 0 && pieces.every((p, i) => i % 2 === 0 ? !isInitials(p) : isInitials(p))) {
+        for (let i = 0; i < pieces.length; i += 2) out.push({ family: pieces[i], given: pieces[i + 1] });
+      } else if (pieces.length === 2 && (words(pieces[0]).length === 1 || isInitials(pieces[1]))) {
+        out.push({ family: pieces[0], given: pieces[1] });
+      } else {
+        pieces.forEach(p => { const n = fullName(p); if (n) out.push(n); });
+      }
+    });
+    return out;
+  }
+  function joinNames(people) {
+    const n = people.filter(p => p.family).map(p => (p.given ? p.given + ' ' : '') + p.family);
+    return n.length < 3 ? n.join(' and ') : n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1];
+  }
+
+  // which fields the publication box fills, per source type
+  const COVERS = {
+    journal: ['container', 'volume', 'issue', 'pages', 'article', 'doi'],
+    book: ['edition', 'publisher', 'doi'],
+    chapter: ['edition', 'pages', 'publisher', 'doi'],
+    webpage: ['container', 'doi'],
+    report: ['number', 'publisher', 'doi'],
+    news: ['container', 'doi'],
+    video: ['container', 'doi'],
+    artwork: ['container', 'location', 'doi'],
+    legislation: ['doi']
+  };
+  const NEEDS = { journal: ['container', 'volume'], book: ['publisher'], chapter: ['publisher'], news: ['container'], video: ['container', 'doi'], artwork: ['container'], legislation: ['doi'] };
+  const trimEnd = u => u.replace(/[.,;)\]]+$/, '');
+
+  function pub(raw, type) {
+    const out = {};
+    let s = ' ' + String(raw || '').replace(/\s+/g, ' ').trim() + ' ';
+    const take = (re, fn) => { const m = s.match(re); if (m) { fn(m); s = s.replace(m[0], ' , '); } return !!m; };
+    take(/(?:https?:\/\/(?:dx\.)?doi\.org\/|\bdoi:?\s*)(10\.\d{4,9}\/\S+)/i, m => out.doi = trimEnd(m[1]))
+      || take(/\b(10\.\d{4,9}\/\S+)/, m => out.doi = trimEnd(m[1]))
+      || take(/(https?:\/\/\S+|\bwww\.\S+)/i, m => out.doi = trimEnd(m[1]));
+    s = s.replace(/\b(?:retrieved|accessed|viewed)(?: on)?\b[^,]*?(?:\d{4}|$)/gi, ' ').replace(/\b(?:retrieved from|available (?:at|from)|from)\b/gi, ' ');
+    s = s.replace(/\(\s*(?:1[5-9]|20)\d{2}[a-z]?\s*\)/g, ' ').replace(/©\s*\d{4}/g, ' ');
+    take(/\b(\d+)\s*(?:st|nd|rd|th)?\.?\s*(?:ed\b\.?|edn\b\.?|edition)/i, m => out.edition = m[1]);
+    if (type === 'journal') {
+      take(/\b(\d+)\s*\(\s*([\w–-]+)\s*\)/, m => { out.volume = m[1]; out.issue = m[2]; });
+      if (!out.volume) take(/\bvol(?:ume)?\.?\s*(\d+)/i, m => out.volume = m[1]);
+      if (!out.issue) take(/\b(?:iss(?:ue)?|no|nr|number)\.?\s*(\d+[\w–-]*)/i, m => out.issue = m[1]);
+    }
+    if (type === 'report') take(/\b(?:report\s*(?:no\.?|number)?|rep\.?\s*no\.?|no\.|number)\s*([\w/–-]*\d[\w/–-]*)/i, m => out.number = m[1]);
+    if (type === 'journal' || type === 'chapter') {
+      take(/\b(?:pp?\.?|pages?)\s*(\d+)\s*(?:[-–—]\s*(\d+))?/i, m => out.pages = m[2] ? m[1] + '-' + m[2] : m[1])
+        || take(/\b(\d+)\s*[-–—]\s*(\d+)\b/, m => out.pages = m[1] + '-' + m[2]);
+    }
+    if (type === 'journal') {
+      take(/\b(?:article|art\.)\s*(?:no\.?|number)?\s*(e?\d+)/i, m => out.article = m[1]) || take(/\b(e\d{3,})\b/, m => out.article = m[1]);
+      if (!out.volume) take(/(?:^|[,\s])(\d{1,4})(?=[,\s])/, m => out.volume = m[1]);
+    }
+    let rest = s;
+    if (/:/.test(rest) && ['book', 'chapter', 'report'].includes(type)) rest = rest.slice(rest.lastIndexOf(':') + 1);
+    const segs = rest.split(/[,;]/).map(x => x.replace(/^[\s.:(\]]+|[\s.:(\[]+$/g, '').replace(/^(?:In|p|pp)\b\.?\s*$/i, '').trim()).filter(x => /[A-Za-zĀ-ū]/.test(x));
+    if (['journal', 'webpage', 'news', 'video', 'artwork'].includes(type) && segs.length) out.container = segs[0];
+    if (type === 'artwork' && segs.length > 1) out.location = segs.slice(1).join(', ');
+    if (['book', 'chapter', 'report'].includes(type) && segs.length) out.publisher = segs[0];
+    return out;
+  }
+  function compose(d, type) {
+    const c = COVERS[type] || [];
+    const has = f => c.includes(f) && d[f];
+    const ord = n => n + ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th');
+    const parts = [];
+    if (has('container')) parts.push(d.container);
+    if (has('volume')) parts.push(d.volume + (has('issue') ? '(' + d.issue + ')' : ''));
+    else if (has('issue')) parts.push('no. ' + d.issue);
+    if (has('edition')) parts.push(ord(+d.edition || d.edition) + ' ed.');
+    if (has('number')) parts.push('Report no. ' + d.number);
+    if (has('pages')) parts.push((type === 'chapter' ? 'pp. ' : '') + d.pages);
+    if (has('article')) parts.push('Article ' + d.article);
+    if (has('publisher')) parts.push(d.publisher);
+    if (has('location')) parts.push(d.location);
+    let s = parts.join(', ');
+    if (has('doi')) s += (s ? '. ' : '') + d.doi;
+    return s;
+  }
+  return { names, joinNames, pub, compose, COVERS, NEEDS };
+})();
+{
+const $ = id => document.getElementById(id);
+const P = (family, given) => ({ family, given });
+const TYPES = {
+  journal: { label: 'Journal article', show: ['container','volume','issue','pages','article','doi'], container: ['Journal name', 'Keep the journal’s own capitals, e.g. Perspectives on Psychological Science'], titleHint: 'The title of the article and any subtitle, with a colon between them',
+    ex: { authorMode: 'people', authors: [P('Dweck','Carol S.'), P('Yeager','David S.')], year: '2019', title: 'Mindsets: A view from two eras', container: 'Perspectives on Psychological Science', volume: '14', issue: '3', pages: '481-496', doi: 'doi:10.1177/1745691618804166' } },
+  book: { label: 'Book', show: ['edition','publisher','doi'], titleHint: 'The title of the book and any subtitle, with a colon between them',
+    ex: { authorMode: 'people', authors: [P('Walker','Ranginui')], year: '2004', title: 'Ka whawhai tonu matou: Struggle without end', edition: '2', publisher: 'Penguin Books' } },
+  chapter: { label: 'Chapter in an edited book', show: ['editors','container','edition','pages','publisher','doi'], container: ['Book title', 'The title of the whole book'], titleHint: 'The title of the chapter and any subtitle, with a colon between them',
+    ex: { authorMode: 'people', authors: [P('Rameka','Lesley')], year: '2017', title: 'Whakapapa: A Māori way of knowing and being in the world', editors: 'Michael A. Peters', container: 'Encyclopedia of educational philosophy and theory', publisher: 'Springer', doi: '10.1007/978-981-287-588-4_479' } },
+  webpage: { label: 'Web page', date: true, show: ['container','doi'], container: ['Website name', 'Leave out if it is the same as the author'], titleHint: 'The title of the page (not the whole website) and any subtitle, with a colon between them', url: true,
+    ex: { authorMode: 'group', group: 'WorkSafe New Zealand', year: '2023', title: 'Introduction to the Health and Safety at Work Act 2015 – special guide', container: 'WorkSafe New Zealand', doi: 'https://www.worksafe.govt.nz/managing-health-and-safety/getting-started/introduction-hswa-special-guide/' } },
+  report: { label: 'Report', date: true, show: ['number','publisher','doi'], titleHint: 'The title of the report and any subtitle, with a colon between them', url: true,
+    ex: { authorMode: 'group', group: 'Reserve Bank of New Zealand', year: '2024', month: 'November', title: 'Financial stability report – November 2024', publisher: 'Reserve Bank of New Zealand', doi: 'https://www.rbnz.govt.nz/hub/publications/financial-stability-report/2024/nov-2024/financial-stability-report-november-2024' } },
+  news: { label: 'News or magazine article', date: true, show: ['container','doi'], container: ['Newspaper or magazine name', 'Keep its own capitals, e.g. The New Zealand Herald'], titleHint: 'The headline of the article', url: true, made: true,
+    ex: { authorMode: 'people', authors: [P('Smith','Jane')], year: '2024', month: 'May', day: '21', title: 'Library opens new study spaces', container: 'The New Zealand Herald', doi: 'https://www.example.com/news/library-study-spaces' } },
+  video: { label: 'Online video', date: true, show: ['channel','container','doi'], container: ['Platform', 'e.g. YouTube'], titleHint: 'The title of the video and any subtitle, with a colon between them', url: true, made: true,
+    ex: { authorMode: 'none', channel: 'AUT University', year: '2022', month: 'March', day: '3', title: 'How to reference in APA', container: 'YouTube', doi: 'https://www.youtube.com/watch?v=example' } },
+  artwork: { label: 'Image or artwork', show: ['medium','container','location','doi'], container: ['Gallery, museum or collection', 'e.g. Dunedin Public Art Gallery'], titleHint: 'The title of the work, as the gallery gives it', url: true,
+    ex: { authorMode: 'people', authors: [P('Goldie','Charles Frederick')], year: '1905', title: 'All ’e same t’e pakeha [Te Aho-o-te-Rangi Wharepu, Ngāti Mahuta]', medium: 'Oil on canvas', container: 'Dunedin Public Art Gallery', location: 'Dunedin, New Zealand', doi: 'https://collection.dunedin.art.museum/objects/554' } },
+  legislation: { label: 'Act (legislation)', show: ['country','doi'], titleHint: 'The title of the Act without its year, e.g. Health and Safety at Work Act', url: true, legis: true,
+    ex: { year: '2015', title: 'Health and Safety at Work Act', doi: 'https://www.legislation.govt.nz/act/public/2015/0070/latest/DLM5976660.html' } }
+};
+const FIELDS = ['group','channel','year','month','day','title','edition','number','medium','country','editors','container','volume','issue','pages','article','location','publisher','doi','pin'];
+let type = 'journal', people = [P('','')], exampleOn = false;
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+let list = store.get('apa-builder-list-v1', []);
+
+$('types').innerHTML = Object.entries(TYPES).map(([k, t]) => `<label><input type="radio" name="type" value="${k}"${k === type ? ' checked' : ''}><span>${t.label}</span></label>`).join('');
+$('month').innerHTML += APA.MONTHS.map(m => `<option>${m}</option>`).join('');
+
+function renderPeople() { $('names').value = PARSE.joinNames(people); showNames(); }
+function showNames() {
+  const ps = people.filter(p => p.family);
+  $('names-found').innerHTML = ps.length ? `Read as ${ps.length} ${ps.length > 1 ? 'people' : 'person'}, surname first:<ol>${ps.map(p => `<li><b>${APA.esc(p.family)}</b>${p.given ? ', ' + APA.esc(p.given) : ''}</li>`).join('')}</ol>If a name is split wrongly, put that person on a line of their own as Surname, Given names.` : '';
+}
+const PUBH = {
+  journal: ['Publication details', 'Journal name, volume, issue, pages and DOI, as the article or database shows them, e.g. Perspectives on Psychological Science, 14(3), 481-496. doi:10.1177/1745691618804166'],
+  book: ['Publication details', 'The publisher, plus the edition and DOI if there are any, e.g. 2nd ed., Penguin Books'],
+  chapter: ['Publication details', 'The chapter’s pages, the publisher and any DOI, e.g. pp. 1-5, Springer, doi:10.1007/978-981-287-588-4_479'],
+  webpage: ['Website name and URL', 'e.g. WorkSafe New Zealand https://www.worksafe.govt.nz/…'],
+  report: ['Publisher, report number and URL', 'e.g. Reserve Bank of New Zealand, Report no. 12, https://www.rbnz.govt.nz/…'],
+  news: ['Newspaper or magazine name and URL', 'e.g. The New Zealand Herald https://www.nzherald.co.nz/…'],
+  video: ['Platform and URL', 'e.g. YouTube https://www.youtube.com/watch?v=…'],
+  artwork: ['Gallery, place and URL', 'e.g. Dunedin Public Art Gallery, Dunedin, New Zealand, https://collection.dunedin.art.museum/…'],
+  legislation: ['Web address of the Act', 'From legislation.govt.nz, e.g. https://www.legislation.govt.nz/act/public/2015/0070/latest/…']
+};
+const flabel = f => { const l = document.querySelector(`#f-${f} label`); return l ? l.textContent : f; };
+function parsePub() { const o = PARSE.pub($('pubtext').value, type); PARSE.COVERS[type].forEach(f => $(f).value = o[f] || ''); }
+function showPub() {
+  const c = PARSE.COVERS[type], got = c.filter(f => $(f).value);
+  if (!$('pubtext').value.trim() && !got.length) { $('pub-found').innerHTML = ''; return; }
+  const miss = (PARSE.NEEDS[type] || []).filter(f => !$(f).value);
+  $('pub-found').innerHTML = (got.length ? `The builder found:<dl>${got.map(f => `<dt>${APA.esc(flabel(f))}</dt><dd>${APA.esc($(f).value)}</dd>`).join('')}</dl>` : 'The builder found nothing it recognises yet.')
+    + (miss.length ? `<p class="miss" style="margin:4px 0 0">Not found yet: ${miss.map(f => APA.esc(flabel(f))).join(', ')}. Add it to the box, or under “Check or change each part”.</p>` : '');
+}
+function show(id, on) { const el = $(id); if (el) el.hidden = !on; }
+function applyType() {
+  const t = TYPES[type];
+  const mode = document.querySelector('input[name=amode]:checked').value;
+  show('amode', !t.legis); show('noauth-hint', !!t.legis);
+  show('people', !t.legis && mode === 'people'); show('peoplebtns', !t.legis && mode === 'people');
+  show('f-group', !t.legis && mode === 'group'); show('f-channel', type === 'video');
+  show('f-month', !!t.date); show('f-day', !!t.date && type !== 'report');
+  ['edition','number','medium','country','editors','container','volume','issue','pages','article','location','publisher','doi'].forEach(f => show('f-' + f, t.show.includes(f)));
+  const vis = id => $(id) && !$(id).hidden;
+  $('year-l').classList.toggle('vh', !(vis('f-month') || vis('f-day')));
+  $('title-l').classList.toggle('vh', !['f-edition', 'f-number', 'f-medium', 'f-country'].some(vis));
+  $('pub-l').textContent = PUBH[type][0]; $('pub-h').textContent = PUBH[type][1];
+  $(type === 'chapter' ? 'cslot' : 'cslot2').appendChild($('f-container'));
+  $('title-l').textContent = t.legis ? 'Title of the Act' : 'Title';
+  $('title-h').textContent = t.titleHint;
+  if (t.container) { $('container-l').textContent = t.container[0]; $('container-h').textContent = t.container[1]; }
+  $('doi-l').textContent = t.url ? 'URL' : 'DOI or URL';
+  $('pin-l').textContent = t.legis ? 'Section for the in-text citation' : 'Page number for the in-text citation';
+  const PIN = {
+    legislation: ['Section for the in-text citation', 'Optional. Type the section number, e.g. 9 or 9-11, and the citation shows s 9 or ss 9–11.'],
+    video: ['Time stamp for the in-text citation', 'Needed when you quote. Type where the quote starts, e.g. 1:23.'],
+    webpage: ['Paragraph or page for the in-text citation', 'Needed when you quote. Web pages rarely have page numbers, so type the paragraph, e.g. para 4, and the citation shows para. 4.'],
+    news: ['Paragraph or page for the in-text citation', 'Needed when you quote. Online articles rarely have page numbers, so type the paragraph, e.g. para 4, and the citation shows para. 4.']
+  };
+  const pinT = PIN[type] || ['Page number for the in-text citation', 'Needed when you quote. Type the page, e.g. 483 or 483-484, and the citation shows p. 483 or pp. 483–484. No page numbers? Type the paragraph, e.g. para 4.'];
+  $('pin-l').textContent = pinT[0]; $('pin-h').textContent = pinT[1];
+}
+function data() {
+  const d = { type, authorMode: document.querySelector('input[name=amode]:checked').value, authors: people };
+  FIELDS.forEach(f => d[f] = $(f).value);
+  if (d.doi && TYPES[type].url) d.url = d.doi;
+  return d;
+}
+function fill(ex) {
+  FIELDS.forEach(f => $(f).value = ex[f] || '');
+  people = ex.authors ? ex.authors.map(p => ({ ...p })) : [P('','')];
+  const m = document.querySelector(`input[name=amode][value=${ex.authorMode || 'people'}]`); if (m) m.checked = true;
+  renderPeople();
+  $('pubtext').value = PARSE.compose(ex, type);
+}
+const ELN = { author: 'Author', year: 'Year', title: 'Title', source: 'Source' };
+let last = null;
+function update() {
+  applyType(); showPub();
+  const d = data();
+  const own = !!(d.title || d.authors.some(p => p.family) || d.group);
+  const isExample = exampleOn || !own;
+  const r = own ? APA.format(d) : APA.format({ type, ...TYPES[type].ex, authors: TYPES[type].ex.authors || [] }); last = r;
+  const hasContent = true;
+  $('exlabel').hidden = !isExample;
+  $('exlabel').textContent = `Example: a ${TYPES[type].label.toLowerCase()}${TYPES[type].made ? ' (made up for practice)' : ''}`;
+  $('actions').hidden = isExample; $('exnote').hidden = !isExample;
+  setFull();
+  renderFacts(own ? d : { type, ...TYPES[type].ex }, isExample && !own);
+  $('ref').innerHTML = hasContent ? r.html : '<span class="empty">Your reference will appear here as you type.</span>';
+  const LAB = { author: ['Author', 'who', '--a'], year: ['Year', 'when', '--y'], title: ['Title', 'what', '--t'], source: ['Source', 'where', '--s'] };
+  const parts = [...r.html.matchAll(/<span class="el el-(\w+)">(.*?)<\/span>/g)];
+  $('anat').innerHTML = hasContent ? parts.map(m => `<div role="listitem" class="part" style="--c:var(${LAB[m[1]][2]})"><span class="lab">${LAB[m[1]][0]} (${LAB[m[1]][1]})</span><span class="txt">${m[2]}</span></div>`).join('') : '';
+  $('par').innerHTML = hasContent ? r.par : '&ndash;'; $('narr').innerHTML = hasContent ? r.narr : '&ndash;';
+  const w = [...r.warn, ...(r.missing.length && hasContent ? ['Still needed: ' + r.missing.join(', ') + '.'] : [])];
+  $('warn').hidden = !w.length || !hasContent; $('warn-l').innerHTML = w.map(x => `<li>${APA.esc(x)}</li>`).join('');
+  const ORD = { author: 0, year: 1, title: 2, source: 3 };
+  $('why-l').innerHTML = hasContent ? [...r.notes].sort((x, y) => ORD[x.el] - ORD[y.el]).map(n => `<li><b>${ELN[n.el]}:</b> ${APA.esc(n.t)}</li>`).join('') : '<li>Notes on each formatting choice appear here.</li>';
+  const ttl = $('title').value;
+  const sugg = ttl && !TYPES[type].legis && APA.looksTitleCase(ttl);
+  $('sugg').hidden = !sugg;
+  if (sugg) $('sugg-t').textContent = 'This title looks like title case. APA uses sentence case: a capital only for the first word, the first word after a colon, and names. Suggested: ' + APA.sentenceCase(ttl);
+  $('exline').textContent = exampleOn ? 'The form shows the example. Replace it with your own source, or clear the form.' : (own ? '' : 'The result shows an example until you start typing.');
+  $('mini-t').textContent = isExample ? 'Your reference will appear here as you type' : r.text;
+}
+$('types').addEventListener('change', e => { type = e.target.value; if (exampleOn) fill(TYPES[type].ex); else if ($('pubtext').value.trim()) { applyType(); parsePub(); } update(); });
+$('amode').addEventListener('change', update);
+$('form').addEventListener('input', e => {
+  if (e.target.id === 'names') { people = PARSE.names(e.target.value); if (!people.length) people = [P('','')]; showNames(); }
+  if (e.target.id === 'pubtext') parsePub();
+  update();
+});
+$('form').addEventListener('submit', e => e.preventDefault());
+$('sugg-b').addEventListener('click', () => { $('title').value = APA.sentenceCase($('title').value); update(); say('status', 'Title changed to sentence case. Check that names still have capitals.'); $('title').focus(); });
+$('clear').addEventListener('click', () => { exampleOn = false; fill({}); $('mine').value = ''; $('diffout').innerHTML = ''; update(); $('names').focus(); });
+$('t-marks').addEventListener('change', e => { $('anat').hidden = !e.target.checked; store.set('apa-builder-marks', e.target.checked); });
+$('t-try').addEventListener('change', e => { $('attempt').hidden = !e.target.checked; $('shown').hidden = e.target.checked; $('shown2').hidden = e.target.checked; $('why').hidden = e.target.checked; $('warn').hidden = e.target.checked || $('warn').hidden; if (e.target.checked) { $('diffout').innerHTML = ''; $('mine').focus(); } else update(); });
+function say(id, t) { $(id).textContent = ''; setTimeout(() => $(id).textContent = t, 30); }
+
+
+// ---- practice: the details as the source gives them, unformatted
+function renderFacts(src, isExample) {
+  const lbl = f => { const l = document.querySelector(`#f-${f} label`); return l ? l.textContent : f; };
+  const vis = f => { const el = $('f-' + f); return el && !el.hidden; };
+  const rows = [];
+  const names = (src.authors || []).filter(p => p.family).map(p => (p.given ? p.given + ' ' : '') + p.family);
+  if (TYPES[type].legis) {}
+  else if ((src.authorMode || 'people') === 'group' && src.group) rows.push(['Author', src.group]);
+  else if (names.length) rows.push([names.length > 1 ? 'Authors' : 'Author', names.join('; ')]);
+  if (type === 'video' && src.channel) rows.push([lbl('channel'), src.channel]);
+  const date = [src.day, src.month, src.year].filter(Boolean).join(' ');
+  rows.push(['Date', date || 'No date given']);
+  if (src.title) rows.push([TYPES[type].legis ? 'Title of the Act' : 'Title', src.title]);
+  ['edition','number','medium','country','editors','container','volume','issue','pages','article','location','publisher','doi'].forEach(f => { if (src[f] && (isExample ? TYPES[type].show.includes(f) : vis(f))) rows.push([lbl(f), src[f]]); });
+  $('facts').innerHTML = `<h3>${isExample ? 'Details of the example' : 'Details of your source'}</h3><p>${isExample ? 'Enter your own source in the form to practise with it instead.' : 'From the form, as you entered them.'}</p><dl>${rows.map(([k, v]) => `<dt>${APA.esc(k)}</dt><dd>${APA.esc(v)}</dd>`).join('')}</dl>`;
+}
+// ---- compare
+function tokens(s) { return s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean); }
+$('compare').addEventListener('click', () => {
+  const a = tokens($('mine').value), b = tokens(last ? last.text : '');
+  if (!a.length) { $('diffout').innerHTML = '<p>Write your version first, then compare.</p>'; return; }
+  const n = a.length, m = b.length, L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  let i = 0, j = 0; const out = [], extra = [], missing = [];
+  while (i < n && j < m) { if (a[i] === b[j]) { out.push(APA.esc(a[i])); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) { out.push(`<del>${APA.esc(a[i])}</del>`); extra.push(a[i]); i++; } else { out.push(`<ins>${APA.esc(b[j])}</ins>`); missing.push(b[j]); j++; } }
+  while (i < n) { out.push(`<del>${APA.esc(a[i])}</del>`); extra.push(a[i++]); }
+  while (j < m) { out.push(`<ins>${APA.esc(b[j])}</ins>`); missing.push(b[j++]); }
+  const same = !extra.length && !missing.length;
+  $('diffout').innerHTML = same ? '<p><strong>Your version matches the builder word for word.</strong> Now check the italics: ' + (last.html.includes('<em>') ? 'the parts in italics are ' + [...last.html.matchAll(/<em>(.*?)<\/em>/g)].map(x => '&ldquo;' + x[1] + '&rdquo;').join(' and ') + '.' : 'nothing in this reference is italic.') + '</p>'
+    : `<p><strong>${missing.length + extra.length} difference${missing.length + extra.length > 1 ? 's' : ''}.</strong> Words to add are shaded green; words to remove or change are crossed out.</p><p class="diff">${out.join(' ')}</p><ul>${missing.length ? `<li>To add: ${missing.map(x => '&ldquo;' + APA.esc(x) + '&rdquo;').join(', ')}</li>` : ''}${extra.length ? `<li>To remove or change: ${extra.map(x => '&ldquo;' + APA.esc(x) + '&rdquo;').join(', ')}</li>` : ''}</ul><div class="btns"><button type="button" id="reveal">Show the builder&rsquo;s reference</button></div>`;
+  const rv = $('reveal'); if (rv) rv.addEventListener('click', () => { $('t-try').checked = false; $('t-try').dispatchEvent(new Event('change')); });
+  if (same) { $('shown').hidden = false; $('shown2').hidden = false; $('why').hidden = false; }
+});
+
+// ---- copy
+const richP = h => `<p style="margin:0 0 0 0.5in;text-indent:-0.5in;line-height:2">${h.replace(/<span class="el el-\w+">|<\/span>/g, '')}</p>`;
+async function copy(html, text, id) {
+  try {
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([text], { type: 'text/plain' }) })]);
+      return say(id, 'Copied with italics. Paste it into your document.');
+    }
+    throw 0;
+  } catch (e) {
+    try { await navigator.clipboard.writeText(text); say(id, 'Copied as plain text, so the italics were lost. Add them back in your document.'); }
+    catch (e2) { say(id, 'Your browser blocked copying. Select the text and press Ctrl+C (or Cmd+C on a Mac).'); }
+  }
+}
+$('copy').addEventListener('click', () => { if (!$('actions').hidden && last && last.text) copy(richP(last.html), last.text, 'status'); });
+
+// ---- list
+function renderList() {
+  list.sort((x, y) => x.sortKey.localeCompare(y.sortKey));
+  $('refs').innerHTML = list.map((r, i) => `<li><p>${r.html.replace(/<span class="el el-\w+">|<\/span>/g, '')}</p><button type="button" class="quiet" data-del="${i}" aria-label="Remove ${APA.esc(r.text.slice(0, 40))}">Remove</button></li>`).join('');
+  $('refs-empty').hidden = list.length > 0;
+  $('count').textContent = `(${list.length})`;
+  setFull();
+  store.set('apa-builder-list-v1', list);
+}
+$('add').addEventListener('click', () => {
+  if ($('actions').hidden) return;
+  if (!last || !last.text || !$('title').value) return say('status', 'Add a title first.');
+  if (list.some(r => r.text === last.text)) return say('status', 'That reference is already in your list.');
+  list.push({ html: last.html, text: last.text, sortKey: last.sortKey }); renderList();
+  say('status', `Added. Your list has ${list.length} reference${list.length > 1 ? 's' : ''}; see the My reference list tab.`);
+});
+$('refs').addEventListener('click', e => { const i = e.target.dataset.del; if (i !== undefined) { list.splice(+i, 1); renderList(); say('status2', 'Reference removed.'); } });
+$('copyall').addEventListener('click', () => { if (!list.length) return say('status2', 'Your list is empty.'); copy(list.map(r => richP(r.html)).join(''), list.map(r => r.text).join('\n'), 'status2'); });
+let confirmClear = false;
+$('clearall').addEventListener('click', e => {
+  if (!list.length) return;
+  if (!confirmClear) { confirmClear = true; e.target.textContent = 'Press again to clear the list'; setTimeout(() => { confirmClear = false; e.target.textContent = 'Clear the list'; }, 4000); return; }
+  list = []; renderList(); confirmClear = false; e.target.textContent = 'Clear the list'; say('status2', 'List cleared.');
+});
+
+// ---- phone result bar
+const mini = $('mini');
+if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(x => mini.hidden = x.isIntersecting || $('panel-build').hidden)); io.observe($('result')); }
+
+// ---- tabs
+const tabs = [$('tab-build'), $('tab-list')];
+function showTab(id, focus) {
+  tabs.forEach(t => { const on = t.id === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $(t.getAttribute('aria-controls')).hidden = !on; });
+  if (id !== 'tab-build') mini.hidden = true;
+  if (focus) $(id).focus();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => showTab(t.id));
+  t.addEventListener('keydown', e => {
+    const k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (k === undefined) return; e.preventDefault(); showTab(tabs[(k + tabs.length) % tabs.length].id, true);
+  });
+});
+$('gobuild').addEventListener('click', e => { e.preventDefault(); showTab('tab-build'); $('res-h').setAttribute('tabindex', '-1'); $('res-h').focus(); $('result').scrollIntoView(); });
+
+// ---- keep focused controls clear of the pinned reference
+document.addEventListener('focusin', e => {
+  const pin = $('pinned');
+  if (getComputedStyle(pin).position !== 'sticky' || pin.contains(e.target) || !$('result').contains(e.target)) return;
+  requestAnimationFrame(() => { const gap = e.target.getBoundingClientRect().top - pin.getBoundingClientRect().bottom - 12; if (gap < 0) window.scrollBy(0, gap); });
+});
+
+// ---- "How this works": remember if closed
+$('how').open = store.get('apa-builder-how', true);
+$('how').addEventListener('toggle', () => store.set('apa-builder-how', $('how').open));
+
+// ---- open in a full tab, carrying the current source and list
+const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+const FULL = (document.querySelector('meta[name="full-url"]') || {}).content || location.href.split('#')[0];
+const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec = s => JSON.parse(decodeURIComponent(escape(atob(s))));
+function setFull() {
+  if (!framed || typeof exampleOn === 'undefined') return;
+  const own = data(); const has = !exampleOn && (own.title || own.authors.some(p => p.family) || own.group);
+  $('fulltab').href = FULL + '#s=' + encodeURIComponent(enc({ type, d: has ? own : null, list: list.map(r => ({ html: r.html, text: r.text, sortKey: r.sortKey })) }));
+}
+$('fulltab').hidden = !framed;
+function cleanHtml(h) {
+  const t = document.createElement('template'); t.innerHTML = String(h);
+  const walk = n => [...n.childNodes].map(c => c.nodeType === 3 ? APA.esc(c.textContent) : c.nodeName === 'EM' ? '<em>' + walk(c) + '</em>' : walk(c)).join('');
+  return walk(t.content);
+}
+function readState() {
+  const m = location.hash.match(/^#s=(.+)$/); if (!m) return;
+  try {
+    const st = dec(decodeURIComponent(m[1]));
+    (Array.isArray(st.list) ? st.list : []).forEach(r => { const it = { html: cleanHtml(r.html), text: String(r.text || ''), sortKey: String(r.sortKey || '') }; if (it.text && !list.some(x => x.text === it.text)) list.push(it); });
+    if (TYPES[st.type]) { type = st.type; const radio = document.querySelector(`input[name=type][value="${type}"]`); if (radio) radio.checked = true; }
+    if (st.d && typeof st.d === 'object') {
+      const d = {}; FIELDS.forEach(f => d[f] = typeof st.d[f] === 'string' ? st.d[f] : '');
+      d.authorMode = ['people', 'group', 'none'].includes(st.d.authorMode) ? st.d.authorMode : 'people';
+      d.authors = Array.isArray(st.d.authors) && st.d.authors.length ? st.d.authors.map(p => P(String(p.family || ''), String(p.given || ''))) : [P('','')];
+      fill(d);
+    }
+  } catch (e) {}
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+}
+
+const marks = store.get('apa-builder-marks', true); $('t-marks').checked = marks; $('anat').hidden = !marks;
+exampleOn = false; fill({}); readState(); renderList(); update();
+$('form').addEventListener('input', e => { if (e.target.type !== 'radio' && exampleOn) { exampleOn = false; update(); } });
+$('example').addEventListener('click', () => { exampleOn = true; fill(TYPES[type].ex); update(); say('status', 'Example loaded for ' + TYPES[type].label.toLowerCase() + '.'); });
+}
+</script>
+</body></html>
